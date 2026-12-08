@@ -27,15 +27,31 @@ Smear mode uses colour segmentation, not a trained detector.
 | --- | --- | --- | --- | --- | --- |
 | Custom CNN | Blood Cell Images (Paul Mooney) | 0.984 | 0.984 | 0.9996 | 1.24M |
 | MobileNetV2 (fine-tuned) | Blood Cell Images (Paul Mooney) | 0.951 | 0.952 | 0.9954 | 2.26M |
-| MobileNetV2 (Raabin-WBC) | Raabin-WBC | not comparable | not comparable | not comparable | 2.26M |
+| MobileNetV2 (Raabin-WBC) | Raabin-WBC | separate evaluation, see below | | | 2.26M |
 
 The first two models were trained on the same dataset, so their numbers sit side by side. The third
-was fine-tuned on Raabin-WBC, a published image collection from another source, taken with a
-different microscope, lighting and stain. Its numbers are not comparable to the other two, and it is
-not scored on this project's held-out test set; it belongs on single-cell images from that source.
-Grad-CAM heat maps are available for the first two models.
+was fine-tuned on a different dataset and is reported on its own below. Grad-CAM heat maps are
+available for the first two models.
 
-Full numbers are in [`model_comparison.csv`](model_comparison.csv).
+Full numbers for the first two are in [`model_comparison.csv`](model_comparison.csv).
+
+## Raabin-WBC model (separate evaluation)
+
+This model is a MobileNetV2 fine-tuned on Raabin-WBC, a published image collection from another
+source. It is reported separately because it was trained and tested on different data.
+
+- Test set: 3,292 cells from 11 slides held out whole (slide-level split, seed 42), so no cell from a
+  training slide appears in the test.
+- Accuracy: 90.1% · Macro F1: 0.834
+- Neutrophil recall: 0.941, the class the fine-tune was aimed at.
+- Eosinophil recall: 0.721, the weak spot.
+- Validation slides (6 slides, 939 cells): accuracy 96.3%, macro F1 0.884. On Raabin's own test_a set
+  (4,250 cells): accuracy 86.5%, macro F1 0.781.
+
+These numbers are not comparable to the two models in the table above: Raabin-WBC images come from a
+different microscope, lighting and stain, and the test set is different. The comparison that matters
+is this model against itself on Raabin data, not against the Custom CNN or the MobileNetV2 trained on
+the other dataset.
 
 ## Running it locally
 
