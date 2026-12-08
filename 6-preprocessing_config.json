@@ -1,0 +1,17 @@
+{
+  "img_size": 160,
+  "channels": 3,
+  "color_space": "RGB",
+  "seed": 42,
+  "best_model": "Custom CNN",
+  "normalization": "built into the model (Rescaling layer) - feed raw 0-255 float32 RGB images",
+  "min_nucleus_fraction": 0.003,
+  "default_rejection_threshold": 0.6,
+  "rejection_note": "the app rejects an image when its stained-nucleus area is below min_nucleus_fraction or its top confidence is below default_rejection_threshold",
+  "class_order": [
+    "EOSINOPHIL",
+    "LYMPHOCYTE",
+    "MONOCYTE",
+    "NEUTROPHIL"
+  ]
+}

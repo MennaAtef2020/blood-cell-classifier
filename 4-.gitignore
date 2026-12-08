@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# model weights are not in this repository - app.py downloads them from the
+# Hugging Face Space on first run (see README)
+*.keras
+*.h5
