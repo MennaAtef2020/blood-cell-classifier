@@ -76,6 +76,7 @@ T = {
   "title": "# Blood Cell Analyzer\nClassify white blood cells from microscope images, see where the model looked (Grad-CAM), and analyze full blood smears.\n\n*Research prototype, not a diagnostic tool.*",
   "upload": "1. Upload cell image", "model": "Model",
   "model_note": "**Custom CNN** built from scratch on the cell images, strongest on the held-out test set (F1 0.984). **MobileNetV2** pretrained on ImageNet then trained on the same images (F1 0.952). **MobileNetV2 (Raabin-WBC)** is fine-tuned on Raabin-WBC, a different dataset, so its scores are not comparable with the two above.",
+  "raabin_block": "### Raabin-WBC model (separate evaluation)\nThis model is a MobileNetV2 fine-tuned on Raabin-WBC, a published image collection from another source. It is not in the table above because it was trained and tested on different data.\n\n- **Test set:** 3,292 cells from 11 slides held out whole (slide-level split, seed 42), so no cell from a training slide appears in the test.\n- **Accuracy:** 90.1% · **Macro F1:** 0.834\n- **Neutrophil recall:** 0.941, the class the fine-tune was aimed at.\n- **Eosinophil recall:** 0.721, the weak spot.\n- Validation slides (6 slides, 939 cells): accuracy 96.3%, macro F1 0.884. On Raabin's own test_a set (4,250 cells): accuracy 86.5%, macro F1 0.781.",
   "thr": "Rejection threshold (minimum confidence)",
   "analyze": "Analyze image", "pred": "2. Prediction and class probabilities",
   "cam": "3. Grad-CAM (warm colors = most influential regions)", "pdf": "PDF report",
@@ -92,12 +93,13 @@ T = {
   "no_sep": "**White cells cannot be separated in this photo.** The red cells are stained in almost the same colour as the white cells, so the colour filter cannot tell them apart. Upload a photo where the white cells stand out as dark purple against pale red cells.",
   "cam_na": "**Grad-CAM is not available for this model**, so no heat map is shown and the PDF report has no Grad-CAM panel.",
   "summary": "Detected **{n}** white blood cells: {parts}.",
-  "about": "### About\n- **Task:** 4-class white blood cell classification (eosinophil, lymphocyte, monocyte, neutrophil).\n- **Models:** a custom CNN and a fine-tuned MobileNetV2, both trained on the same dataset, plus a MobileNetV2 fine-tuned on Raabin-WBC for neutrophils. Raabin-WBC is a published image collection from another source, taken with a different microscope, lighting and stain, so its numbers are not comparable to the other two. Grad-CAM heat maps are available for the first two.\n- **Smear mode:** cells are found by stain-color segmentation (not a trained detector), then each crop is classified.\n- **Rejection:** images with no stained nucleus, or with low model confidence, are rejected. This is a heuristic, not a guarantee.\n- **Reports:** PDF reports follow the interface language. Arabic reports need the bundled Unicode font; if it is missing the report falls back to English. Class names and the text drawn on the image stay in English.\n- **Limitations:** the training dataset is augmented from few original images, so scores may be optimistic on new slides.\n- **Disclaimer:** research and education only, not for clinical use.",
+  "about": "### About\n- **Task:** 4-class white blood cell classification (eosinophil, lymphocyte, monocyte, neutrophil).\n- **Models:** a custom CNN and a fine-tuned MobileNetV2, both trained on the same dataset, plus a MobileNetV2 fine-tuned on Raabin-WBC for neutrophils. Raabin-WBC is a published image collection from another source, taken with a different microscope, lighting and stain, so its numbers are not comparable to the other two. Grad-CAM heat maps are available for the first two.\n- **Smear mode:** cells are found by stain-color segmentation (not a trained detector), then each crop is classified.\n- **Rejection:** images with no stained nucleus, or with low model confidence, are rejected. This is a heuristic, not a guarantee.\n- **Reports:** PDF reports follow the interface language. Arabic reports need the bundled Unicode font; if it is missing the report falls back to English. Class names and the text drawn on the image stay in English.\n- **Limitations:** the training dataset is augmented from few original images, so scores may be optimistic on new slides.\n- **Disclaimer:** research and education only, not for clinical use.\n- **Demo image credit:** the blood smear photo in the demo screenshots is 'Peripheral blood smear' by Microrao, Wikimedia Commons, CC BY-SA 4.0 ([source file](https://commons.wikimedia.org/wiki/File:Peripheral_blood_smear.jpg))",
  },
  "ar": {
   "title": "# محلّل خلايا الدم\nصنّف خلايا الدم البيضاء من صور المجهر، واعرف أين ركّز الموديل (Grad-CAM)، وحلّل شرائح الدم الكاملة.\n\n*نموذج بحثي وليس أداة تشخيص.*",
   "upload": "١. ارفع صورة الخلية", "model": "الموديل",
   "model_note": "**Custom CNN** مبنية من الصفر على صور الخلايا، وهي الأفضل على بيانات الاختبار (F1 0.984). **MobileNetV2** مبنية على أوزان ImageNet ثم مدرَّبة على نفس الصور (F1 0.952). **MobileNetV2 (Raabin-WBC)** مدرَّب على Raabin-WBC، وهي بيانات مختلفة، لذلك نتائجه لا تُقارن بالموديلين السابقين.",
+  "raabin_block": "### موديل Raabin-WBC (تقييم منفصل)\nالموديل ده MobileNetV2 مدرَّب على Raabin-WBC، وهي مجموعة صور منشورة من مصدر تاني. مش في الجدول اللي فوق لأن تدريبه واختباره على بيانات مختلفة.\n\n- **الاختبار:** 3,292 خلية من 11 شريحة محجوزة بالكامل (تقسيم على مستوى الشريحة، seed 42)، يعني مفيش خلية من شرائح التدريب دخلت في الاختبار.\n- **الدقة:** 90.1% · **Macro F1:** 0.834\n- **استدعاء العدلات:** 0.941، وهو النوع اللي اتعمل عشانه الـ fine-tune.\n- **استدعاء الحمضية:** 0.721، وده أضعف نقطة.\n- شرائح التحقق (6 شرائح، 939 خلية): دقة 96.3%، macro F1 0.884. وعلى اختبار Raabin نفسه test_a (4,250 خلية): دقة 86.5%، macro F1 0.781.",
   "thr": "حد الرفض (أقل نسبة ثقة)",
   "analyze": "حلّل الصورة", "pred": "٢. التوقع واحتمالات الأنواع",
   "cam": "٣. Grad-CAM (الألوان الدافئة = المناطق الأكثر تأثيراً)", "pdf": "تقرير PDF",
@@ -114,7 +116,7 @@ T = {
   "no_sep": "**لا يمكن فصل الخلايا البيضاء في هذه الصورة.** كريات الدم الحمراء مصبوغة بلون قريب جداً من لون الخلايا البيضاء، لذلك لا يستطيع الفلتر اللوني التفريق بينها. ارفع صورة تظهر فيها الخلايا البيضاء بنفسجي غامق مقابل كريات حمراء فاتحة.",
   "cam_na": "**خريطة Grad-CAM غير متاحة لهذا الموديل**، لذلك لا يتم عرض خريطة حرارية ولا يحتوي تقرير PDF على لوحة Grad-CAM.",
   "summary": "تم اكتشاف **{n}** خلية دم بيضاء: {parts}.",
-  "about": "### عن المشروع\n- **المهمة:** تصنيف خلايا الدم البيضاء إلى 4 أنواع (الحمضية، الليمفاوية، وحيدة النواة، العدلات).\n- **الموديلات:** CNN مبني من الصفر وMobileNetV2 مدرّب على نفس البيانات، بالإضافة إلى MobileNetV2 مدرّب على Raabin-WBC للعدلات. Raabin-WBC مجموعة صور منشورة من مصدر تاني، متصوّرة بميكروسكوب وإضاءة وصبغة مختلفين عن صور المشروع، عشان كده أرقامها متتقارنش بأرقام الموديلين التانيين. خريطة Grad-CAM متاحة للموديلين الأولين.\n- **وضع الشريحة:** تُكتشف الخلايا بتقسيم لوني للصبغة (وليس كاشفاً مدرّباً)، ثم تُصنَّف كل خلية.\n- **الرفض:** تُرفض الصور التي لا تحتوي نواة مصبوغة أو التي ثقة الموديل فيها منخفضة. هذه طريقة تقريبية وليست ضماناً.\n- **التقارير:** تقارير PDF تتبع لغة الواجهة. التقرير العربي يحتاج ملف الخط المرفق، وإذا لم يوجد يرجع التقرير إلى الإنجليزية. أسماء الأنواع والنص المرسوم على الصورة يبقيان بالإنجليزية.\n- **القيود:** بيانات التدريب متولدة بالـ augmentation من صور أصلية قليلة، فقد تكون الدقة متفائلة على شرائح جديدة.\n- **تنبيه:** للبحث والتعليم فقط وليس للاستخدام الطبي.",
+  "about": "### عن المشروع\n- **المهمة:** تصنيف خلايا الدم البيضاء إلى 4 أنواع (الحمضية، الليمفاوية، وحيدة النواة، العدلات).\n- **الموديلات:** CNN مبني من الصفر وMobileNetV2 مدرّب على نفس البيانات، بالإضافة إلى MobileNetV2 مدرّب على Raabin-WBC للعدلات. Raabin-WBC مجموعة صور منشورة من مصدر تاني، متصوّرة بميكروسكوب وإضاءة وصبغة مختلفين عن صور المشروع، عشان كده أرقامها متتقارنش بأرقام الموديلين التانيين. خريطة Grad-CAM متاحة للموديلين الأولين.\n- **وضع الشريحة:** تُكتشف الخلايا بتقسيم لوني للصبغة (وليس كاشفاً مدرّباً)، ثم تُصنَّف كل خلية.\n- **الرفض:** تُرفض الصور التي لا تحتوي نواة مصبوغة أو التي ثقة الموديل فيها منخفضة. هذه طريقة تقريبية وليست ضماناً.\n- **التقارير:** تقارير PDF تتبع لغة الواجهة. التقرير العربي يحتاج ملف الخط المرفق، وإذا لم يوجد يرجع التقرير إلى الإنجليزية. أسماء الأنواع والنص المرسوم على الصورة يبقيان بالإنجليزية.\n- **القيود:** بيانات التدريب متولدة بالـ augmentation من صور أصلية قليلة، فقد تكون الدقة متفائلة على شرائح جديدة.\n- **تنبيه:** للبحث والتعليم فقط وليس للاستخدام الطبي.\n- **Demo image credit:** the blood smear photo in the demo screenshots is 'Peripheral blood smear' by Microrao, Wikimedia Commons, CC BY-SA 4.0 ([source file](https://commons.wikimedia.org/wiki/File:Peripheral_blood_smear.jpg))",
  },
 }
 
@@ -324,7 +326,12 @@ def stain_fraction(rgb):
     return float(cv2.countNonZero(stain_mask(rgb))) / (rgb.shape[0] * rgb.shape[1])
 
 def smear_guard(rgb):
-    """True when there is a stained nucleus of a plausible size, shape and colour."""
+    """True when there is a stained nucleus of a plausible size, shape and colour.
+
+    Works for a whole microscope field and for a tight crop of one cell. A crop has no
+    pale red cells beside the nucleus and its background can be mostly white, so a
+    light slide background counts as evidence there instead.
+    """
     h, s, v = cv2.split(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV))
     mask = (((h >= 100) & (h <= 175) & (s >= 35) & (v >= 70) & (v <= 240)) * 255).astype("uint8")
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
@@ -343,13 +350,15 @@ def smear_guard(rgb):
     blob = lab == i
     frac = a / area
     hue = float(np.median(h[blob])); val = float(np.median(v[blob]))
-    if frac > 0.35 or not 100 <= hue <= 175 or val < 120:
+    bw = max(1, int(st[i, cv2.CC_STAT_WIDTH])); bh = max(1, int(st[i, cv2.CC_STAT_HEIGHT]))
+    extent = a / float(bw * bh)            # a nucleus is a solid blob, not a thin stroke
+    if frac > 0.65 or not 100 <= hue <= 175 or val < 120:
         return False, "no_stain"
-    white = float(((v >= 235) & (s <= 25)).mean())
-    if white > 0.30:
+    if extent < 0.18 or max(bw, bh) > 6 * min(bw, bh):
         return False, "no_stain"
     pale = float(((h >= 140) & (h <= 179) & (s >= 15) & (s <= 160) & (v >= 110) & (v <= 245)).mean())
-    if pale < 0.005:                       # a smear has pale stained red cells around the nucleus
+    light = float(((v >= 200) & (s <= 80)).mean())   # white slide background or pale cytoplasm
+    if pale < 0.005 and light < 0.05:      # a smear shows pale red cells; a crop shows a light background
         return False, "no_stain"
     return True, ""
 
@@ -813,6 +822,7 @@ with blocks as demo:
                                ("training_curves.png", "Training curves · منحنيات التدريب")]:
                 if (HERE / fname).exists():
                     gr.Image(str(HERE / fname), label=lab, interactive=False)
+            raabin_note = gr.Markdown(en["raabin_block"], elem_classes=["bca-note"])
         with gr.Tab("About · عن المشروع"):
             about = gr.Markdown(en["about"])
 
@@ -824,10 +834,11 @@ with blocks as demo:
         (inp2, "smear_upload", "label"), (model2, "model", "label"), (note_m2, "model_note", "value"),
         (size, "size", "label"),
         (btn2, "detect", "value"), (ann_out, "annotated", "label"), (table, "table", "label"), (pdf2, "pdf", "label"),
+        (raabin_note, "raabin_block", "value"),
     ]
     def set_lang(lang_name):
         lang = LCODE[lang_name]
-        out = [gr.update(**{attr: (rtl_block(T[lang][key], lang) if key in ("title", "about") else T[lang][key])})
+        out = [gr.update(**{attr: (rtl_block(T[lang][key], lang) if key in ("title", "about", "raabin_block") else T[lang][key])})
                for _, key, attr in LANG_MAP]
         out += [gr.update(value=result_card("idle", lang)), gr.update(value=count_chips({}, lang))]
         return out
